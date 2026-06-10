@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#170b18">
+    <title>내 계정의 연애 신호 분석 | Love Signal</title>
+    <meta name="description" content="특정 반응이 우연인지, 반복되는 관심 신호인지 분리해 보여줍니다.">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar" aria-label="서비스 헤더">
+        <a class="brand-mark" href="#start" aria-label="Love Signal 홈">
+          <span class="brand-dot"></span>
+          <span>Love Signal</span>
+        </a>
+        <nav class="top-actions" aria-label="빠른 이동">
+          <a href="#report">리포트</a>
+          <a href="#pricing">가격</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero" id="start">
+          <div class="hero-copy">
+            <span class="eyebrow">썸 가능성 분석</span>
+            <h1>내 계정의 연애 신호 분석</h1>
+            <p>그 사람이 왜 항상 그 게시물에만 반응하는지 보는 연애 신호 해석기.</p>
+            <form class="analysis-form" id="analysisForm">
+              <label for="handleInput">Instagram ID</label>
+              <div class="input-row">
+                <span>@</span>
+                <input id="handleInput" name="handle" type="text" inputmode="text" autocomplete="off" placeholder="your.id" minlength="2" required>
+                <button type="submit">분석 시작</button>
+              </div>
+            </form>
+            <div class="quick-stats" aria-label="분석 범위">
+              <span>댓글</span>
+              <span>DM</span>
+              <span>멘션</span>
+              <span>인사이트</span>
+            </div>
+          </div>
+
+          <div class="visual-stage" aria-label="분석 시각화">
+            <div class="device-frame">
+              <canvas id="analysisCanvas" width="520" height="520"></canvas>
+              <div class="metric-tile">
+                <span>썸 신호</span>
+                <strong>74%</strong>
+              </div>
+              <div class="feed-strip">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="analysis-panel" id="analysisPanel" aria-live="polite">
+          <div class="analysis-head">
+            <span class="eyebrow">LIVE ANALYSIS</span>
+            <h2 id="analysisTitle">계정 신호를 읽는 중</h2>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-bar"><span id="progressBar"></span></div>
+            <strong id="progressText">0%</strong>
+          </div>
+          <div class="scan-grid" id="scanGrid">
+            <div>프로필 공개 신호 확인</div>
+            <div>최근 게시물 반응 정렬</div>
+            <div>댓글 어조 분류</div>
+            <div>DM/멘션 교차 신호 계산</div>
+            <div>관계 패턴 모델링</div>
+            <div>리포트 카드 생성</div>
+          </div>
+        </section>
+
+        <section class="report-section" id="report">
+          <div class="report-summary">
+            <span class="eyebrow">RESULT</span>
+            <h2 id="reportTitle">확실한 표현보다 타이밍이 강한 신호입니다</h2>
+            <p id="reportBody">특정 사용자의 반응이 감정적인 게시물과 일상 게시물 모두에 분산되어 있습니다. 단순 관심보다 습관적인 확인에 가깝습니다.</p>
+            <div class="tag-row">
+              <span>타이밍</span>
+              <span>관찰형 관심</span>
+              <span>가벼운 질투</span>
+              <span>DM 여지</span>
+            </div>
+          </div>
+
+          <div class="result-grid">
+            
+            <article class="result-card">
+              <span>강한 신호</span>
+              <h3>타이밍이 빠름</h3>
+              <p>업로드 초반에 반응하는 비율이 높은 편입니다.</p>
+            </article>
+
+            <article class="result-card">
+              <span>약한 신호</span>
+              <h3>직접 표현은 낮음</h3>
+              <p>감정 표현보다 확인성 반응이 더 많이 보입니다.</p>
+            </article>
+
+            <article class="result-card">
+              <span>해석</span>
+              <h3>좋아한다보다 신경 쓴다</h3>
+              <p>확정적인 감정보다는 관심의 방향이 잡힌 상태입니다.</p>
+            </article>
+          </div>
+
+          <div class="signal-board">
+            <h3>분석에 반영된 신호</h3>
+            <ul>
+              <li>특정 계정의 반복 반응 추적</li>
+              <li>연애/감정 캡션 반응 분리</li>
+              <li>댓글의 질문형 문장 탐지</li>
+              <li>멘션과 대화 지속성 교차 분석</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="pricing-panel" id="pricing">
+          <div>
+            <span class="eyebrow">UNLOCK</span>
+            <h2>전체 리포트 열기</h2>
+            <p>무료 결과는 핵심만 보여주고, 유료 리포트에서 후보, 근거, 변화, 공유 카드까지 확장합니다.</p>
+          </div>
+          <div class="price-card">
+            <span>오늘의 리포트</span>
+            <strong>단건 5,900원</strong>
+            <button id="copyButton" type="button">결과 문구 복사</button>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script>window.SERVICE_CONFIG = {"title":"내 계정의 연애 신호 분석","brand":"Love Signal","label":"썸 가능성 분석","subtitle":"특정 반응이 우연인지, 반복되는 관심 신호인지 분리해 보여줍니다.","hook":"그 사람이 왜 항상 그 게시물에만 반응하는지 보는 연애 신호 해석기.","motif":"signal","primaryMetric":"썸 신호","primaryValue":"74","scoreUnit":"%","resultTitle":"확실한 표현보다 타이밍이 강한 신호입니다","resultBody":"특정 사용자의 반응이 감정적인 게시물과 일상 게시물 모두에 분산되어 있습니다. 단순 관심보다 습관적인 확인에 가깝습니다.","tags":["타이밍","관찰형 관심","가벼운 질투","DM 여지"],"signals":["특정 계정의 반복 반응 추적","연애/감정 캡션 반응 분리","댓글의 질문형 문장 탐지","멘션과 대화 지속성 교차 분석"],"cards":[["강한 신호","타이밍이 빠름","업로드 초반에 반응하는 비율이 높은 편입니다."],["약한 신호","직접 표현은 낮음","감정 표현보다 확인성 반응이 더 많이 보입니다."],["해석","좋아한다보다 신경 쓴다","확정적인 감정보다는 관심의 방향이 잡힌 상태입니다."]]};</script>
+    <script src="./script.js"></script>
+  </body>
+</html>
